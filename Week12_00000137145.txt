@@ -1,0 +1,702 @@
+use Lab_Week12_00000137145
+
+db.LAB_WEEK12.insertOne({
+	fullName: "Livia Junike",
+	email: "Livia.junike@student.umn.ac.id",
+	age : 19,
+	phoneNumber: "0813676767",
+	registeredAt: new Date()
+})
+
+db.LAB_WEEK12.find()
+
+
+db.LAB_WEEK12.insertMany([
+{
+	fullName: "Budi Santoso",
+	email: "Budi.Santoso@student.umn.ac.id",
+	age : 39,
+	phoneNumber: "0853576767",
+	registeredAt: new Date()
+},
+{
+	fullName: "Citra Lestari",
+	email: "Citra.Lestari@student.umn.ac.id",
+	age : 49,
+	phoneNumber: "08555555767",
+	registeredAt: new Date()
+}
+])
+
+db.LAB_WEEK12.updateOne(
+{
+fullName: "Livia Junike"}
+,{"$set" : {age: 20}
+})
+
+db.LAB_WEEK12.updateOne(
+{
+fullName: "Budi Santoso"}
+,{"$set" : {age: 67}
+})
+
+db.LAB_WEEK12.replaceOne({
+fullName: "Livia Junike"}
+,{
+	fullName: "Kentji Orlando",
+	email: "Kentji.simanjuntak@student.umn.ac.id",
+	age : 29,
+	phoneNumber: "087484730",
+	registeredAt: new Date()
+})
+
+db.LAB_WEEK12.updateOne(
+{email: "Carmel.Anron@student.umn.ac.id"}, 
+{$set: {phoneNumber: '0867676767', displayName : "amel"}, $setOnInsert: {fullName: "Carmelo Anthony", age : 12, registeredAt: new Date() } }, {upsert: true}
+)
+
+
+
+----------------------------------------------------------------------------------
+
+
+
+
+
+
+
+test> use Lab_Week12_00000137145
+
+db.LAB_WEEK12.insertOne({
+	fullName: "Livia Junike",
+	email: "Livia.junike@student.umn.ac.id",
+	age : 19,
+	phoneNumber: "0813676767",
+	registeredAt: new Date()
+})
+
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b0653c05dcf5f0def0c006e')
+}
+Lab_Week12_00000137145> db.LAB_WEEK12.find()
+[
+  {
+    _id: ObjectId('6b0653c05dcf5f0def0c006e'),
+    fullName: 'Livia Junike',
+    email: 'Livia.junike@student.umn.ac.id',
+    age: 19,
+    phoneNumber: '0813676767',
+    registeredAt: ISODate('2026-11-25T03:19:28.522Z')
+  }
+]
+
+Lab_Week12_00000137145>
+| db.LAB_WEEK12.insertMany([
+| {
+|       fullName: "Budi Santoso",
+|       email: "Budi.Santoso@student.umn.ac.id",
+|       age : 39,
+|       phoneNumber: "0853576767",
+|       registeredAt: new Date()
+| },
+| {
+|       fullName: "Citra Lestari",
+|       email: "Citra.Lestari@student.umn.ac.id",
+|       age : 49,
+|       phoneNumber: "08555555767",
+|       registeredAt: new Date()
+| }
+| ])
+|
+|
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b06550d5dcf5f0def0c006f'),
+    '1': ObjectId('6b06550d5dcf5f0def0c0070')
+  }
+}
+
+Lab_Week12_00000137145>
+| db.LAB_WEEK12.updateOne(
+| {
+| fullName: "Livia Junike"}
+| ,{"$set" : {age: 20}
+| })
+|
+|
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateOne(
+| {
+| fullName: "Budi Santoso"}
+| ,{"$set" : {age: 67}
+| })
+|
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Lab_Week12_00000137145>
+| db.LAB_WEEK12.replaceOne({
+| fullName: "Livia Junike"}
+| ,{
+|       fullName: "Kentji Orlando",
+|       email: "Kentji.simanjuntak@student.umn.ac.id",
+|       age : 29,
+|       phoneNumber: "087484730",
+|       registeredAt: new Date()
+| })
+|
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Lab_Week12_00000137145> db.LAB_WEEK12.find()
+[
+  {
+    _id: ObjectId('6b0653c05dcf5f0def0c006e'),
+    fullName: 'Kentji Orlando',
+    email: 'Kentji.simanjuntak@student.umn.ac.id',
+    age: 29,
+    phoneNumber: '087484730',
+    registeredAt: ISODate('2026-11-25T03:36:38.618Z')
+  },
+  {
+    _id: ObjectId('6b06550d5dcf5f0def0c006f'),
+    fullName: 'Budi Santoso',
+    email: 'Budi.Santoso@student.umn.ac.id',
+    age: 67,
+    phoneNumber: '0853576767',
+    registeredAt: ISODate('2026-11-25T03:25:01.641Z')
+  },
+  {
+    _id: ObjectId('6b06550d5dcf5f0def0c0070'),
+    fullName: 'Citra Lestari',
+    email: 'Citra.Lestari@student.umn.ac.id',
+    age: 49,
+    phoneNumber: '08555555767',
+    registeredAt: ISODate('2026-11-25T03:25:01.641Z')
+  }
+]
+Lab_Week12_00000137145> var database =  db.LAB_WEEK12
+
+Lab_Week12_00000137145> database.deleteOne({fullName: "Citra Lestari"})
+{ acknowledged: true, deletedCount: 1 }
+Lab_Week12_00000137145> database.find()
+[
+  {
+    _id: ObjectId('6b0653c05dcf5f0def0c006e'),
+    fullName: 'Kentji Orlando',
+    email: 'Kentji.simanjuntak@student.umn.ac.id',
+    age: 29,
+    phoneNumber: '087484730',
+    registeredAt: ISODate('2026-11-25T03:36:38.618Z')
+  },
+  {
+    _id: ObjectId('6b06550d5dcf5f0def0c006f'),
+    fullName: 'Budi Santoso',
+    email: 'Budi.Santoso@student.umn.ac.id',
+    age: 67,
+    phoneNumber: '0853576767',
+    registeredAt: ISODate('2026-11-25T03:25:01.641Z')
+  }
+]
+
+Lab_Week12_00000137145> database.deleteMany({age : {$gt: 1}})
+{ acknowledged: true, deletedCount: 2 }
+Lab_Week12_00000137145> database.find()
+
+
+Lab_Week12_00000137145> db.LAB_WEEK12.insertOne({
+|       fullName: "Carmel Anron",
+|       email: "Carmel.Anron@student.umn.ac.id",
+|       age : 19,
+|       phoneNumber: "0813676767",
+|       registeredAt: new Date()
+| })
+|
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b065b485dcf5f0def0c0071')
+}
+Lab_Week12_00000137145> db.LAB_WEEK12.find()
+[
+  {
+    _id: ObjectId('6b065b485dcf5f0def0c0071'),
+    fullName: 'Carmel Anron',
+    email: 'Carmel.Anron@student.umn.ac.id',
+    age: 19,
+    phoneNumber: '0813676767',
+    registeredAt: ISODate('2026-11-25T03:51:36.763Z')
+  }
+]
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateOne(
+| {email: "Carmel.Anron@student.umn.ac.id"},
+| {$set: {phoneNumber: '0867676767', displayName : "amel"}, $setOnInsert: {fullName: "Carmelo Anthony", age : 12, registeredAt: new Date() } }, {upsert:true}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+// Insert ulang data
+
+Lab_Week12_00000137145> db.LAB_WEEK12.insertMany([
+| {
+|       fullName: "Budi Santoso",
+|       email: "Budi.Santoso@student.umn.ac.id",
+|       age : 39,
+|       phoneNumber: "0853576767",
+|       registeredAt: new Date()
+| },
+| {
+|       fullName: "Citra Lestari",
+|       email: "Citra.Lestari@student.umn.ac.id",
+|       age : 49,
+|       phoneNumber: "08555555767",
+|       registeredAt: new Date()
+| }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b0661615dcf5f0def0c0072'),
+    '1': ObjectId('6b0661615dcf5f0def0c0073')
+  }
+}
+Lab_Week12_00000137145> db.LAB_WEEK12.find().pretty()
+[
+  {
+    _id: ObjectId('6b065b485dcf5f0def0c0071'),
+    fullName: 'Carmel Anron',
+    email: 'Carmel.Anron@student.umn.ac.id',
+    age: 19,
+    phoneNumber: '0867676767',
+    registeredAt: ISODate('2026-11-25T03:51:36.763Z'),
+    displayName: 'amel'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0072'),
+    fullName: 'Budi Santoso',
+    email: 'Budi.Santoso@student.umn.ac.id',
+    age: 39,
+    phoneNumber: '0853576767',
+    registeredAt: ISODate('2026-11-25T04:17:37.134Z')
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0073'),
+    fullName: 'Citra Lestari',
+    email: 'Citra.Lestari@student.umn.ac.id',
+    age: 49,
+    phoneNumber: '08555555767',
+    registeredAt: ISODate('2026-11-25T04:17:37.135Z')
+  }
+]
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateMany(
+| {email: "Citra.Lestari@student.umn.ac.id"},
+| {$set: {DisplayName: "Citra Maja"}},
+|
+| {email: "Budi.Santoso@student.umn.ac.id"},
+| {$setOnInsert: {fullName: "Budi Indah"}},
+|
+| {upsert: true}
+| )
+|
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateMany(
+| {role: {$exists: false}}
+| ,
+| {$set: {role: "user"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateMany({}, {$unset: { role: ""}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+Lab_Week12_00000137145> db.LAB_WEEK12.find()
+[
+  {
+    _id: ObjectId('6b065b485dcf5f0def0c0071'),
+    fullName: 'Carmel Anron',
+    email: 'Carmel.Anron@student.umn.ac.id',
+    age: 19,
+    phoneNumber: '0867676767',
+    registeredAt: ISODate('2026-11-25T03:51:36.763Z'),
+    displayName: 'amel'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0072'),
+    fullName: 'Budi Santoso',
+    email: 'Budi.Santoso@student.umn.ac.id',
+    age: 39,
+    phoneNumber: '0853576767',
+    registeredAt: ISODate('2026-11-25T04:17:37.134Z')
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0073'),
+    fullName: 'Citra Lestari',
+    email: 'Citra.Lestari@student.umn.ac.id',
+    age: 49,
+    phoneNumber: '08555555767',
+    registeredAt: ISODate('2026-11-25T04:17:37.135Z'),
+    DisplayName: 'Citra Maja'
+  }
+]
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateMany({isOverLegalAge: {$exists : false}}, {$set: {isOverLegalAge: "no"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+Lab_Week12_00000137145> db.LAB_WEEK12.find()
+[
+  {
+    _id: ObjectId('6b065b485dcf5f0def0c0071'),
+    fullName: 'Carmel Anron',
+    email: 'Carmel.Anron@student.umn.ac.id',
+    age: 19,
+    phoneNumber: '0867676767',
+    registeredAt: ISODate('2026-11-25T03:51:36.763Z'),
+    displayName: 'amel',
+    role: 'no',
+    isOverLegalAge: 'no'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0072'),
+    fullName: 'Budi Santoso',
+    email: 'Budi.Santoso@student.umn.ac.id',
+    age: 39,
+    phoneNumber: '0853576767',
+    registeredAt: ISODate('2026-11-25T04:17:37.134Z'),
+    role: 'no',
+    isOverLegalAge: 'no'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0073'),
+    fullName: 'Citra Lestari',
+    email: 'Citra.Lestari@student.umn.ac.id',
+    age: 49,
+    phoneNumber: '08555555767',
+    registeredAt: ISODate('2026-11-25T04:17:37.135Z'),
+    DisplayName: 'Citra Maja',
+    role: 'no',
+    isOverLegalAge: 'no'
+  }
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateOne({email : "Citra.Lestari@student.umn.ac.id"}, {$set: { address: {street: "Jl. Scientia Boulevard", cityOrRegency: "Tangerang", zipCode: "15810"}} })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Lab_Week12_00000137145> db.LAB_WEEK12.find()
+[
+  {
+    _id: ObjectId('6b065b485dcf5f0def0c0071'),
+    fullName: 'Carmel Anron',
+    email: 'Carmel.Anron@student.umn.ac.id',
+    age: 19,
+    phoneNumber: '0867676767',
+    registeredAt: ISODate('2026-11-25T03:51:36.763Z'),
+    displayName: 'amel',
+    role: 'no',
+    isOverLegalAge: 'no'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0072'),
+    fullName: 'Budi Santoso',
+    email: 'Budi.Santoso@student.umn.ac.id',
+    age: 39,
+    phoneNumber: '0853576767',
+    registeredAt: ISODate('2026-11-25T04:17:37.134Z'),
+    role: 'no',
+    isOverLegalAge: 'no'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0073'),
+    fullName: 'Citra Lestari',
+    email: 'Citra.Lestari@student.umn.ac.id',
+    age: 49,
+    phoneNumber: '08555555767',
+    registeredAt: ISODate('2026-11-25T04:17:37.135Z'),
+    DisplayName: 'Citra Maja',
+    role: 'no',
+    isOverLegalAge: 'no',
+    address: {
+      street: 'Jl. Scientia Boulevard',
+      cityOrRegency: 'Tangerang',
+      zipCode: '15810'
+    }
+  }
+]
+
+
+Lab_Week12_00000137145> db.LAB_WEEK12.updateOne({email: 'Citra.Lestari@student.umn.ac.id'},
+| {$unset: {address: {}} , $push: {addresses:
+|
+| {$each: [
+| {     street: 'Jl. Scientia Boulevard',
+|       cityOrRegency: 'Tangerang',
+|       zipCode: '15810',
+|       type: 'Work'
+|
+| },
+| {     street: 'Jl. Benteng Makassar',
+|       cityOrRegency: 'Tangerang',
+|       zipCode: '15111',
+|       type: 'Home'
+| }
+| ] } } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Lab_Week12_00000137145> db.LAB_WEEK12.find()
+[
+  {
+    _id: ObjectId('6b065b485dcf5f0def0c0071'),
+    fullName: 'Carmel Anron',
+    email: 'Carmel.Anron@student.umn.ac.id',
+    age: 19,
+    phoneNumber: '0867676767',
+    registeredAt: ISODate('2026-11-25T03:51:36.763Z'),
+    displayName: 'amel',
+    role: 'no',
+    isOverLegalAge: 'no'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0072'),
+    fullName: 'Budi Santoso',
+    email: 'Budi.Santoso@student.umn.ac.id',
+    age: 39,
+    phoneNumber: '0853576767',
+    registeredAt: ISODate('2026-11-25T04:17:37.134Z'),
+    role: 'no',
+    isOverLegalAge: 'no'
+  },
+  {
+    _id: ObjectId('6b0661615dcf5f0def0c0073'),
+    fullName: 'Citra Lestari',
+    email: 'Citra.Lestari@student.umn.ac.id',
+    age: 49,
+    phoneNumber: '08555555767',
+    registeredAt: ISODate('2026-11-25T04:17:37.135Z'),
+    DisplayName: 'Citra Maja',
+    role: 'no',
+    isOverLegalAge: 'no',
+    addresses: [
+      {
+        street: 'Jl. Scientia Boulevard',
+        cityOrRegency: 'Tangerang',
+        zipCode: '15810',
+        type: 'Work'
+      },
+      {
+        street: 'Jl. Benteng Makassar',
+        cityOrRegency: 'Tangerang',
+        zipCode: '15111',
+        type: 'Home'
+      }
+    ]
+  }
+]
+
+// Upsert di ikut sertakan untuk membuat table baru
+Lab_Week12_00000137145> db.users.bulkWrite([
+|   {
+|     updateOne: {
+|       filter: { email: "sandy.bonfilio@student.umn.ac.id" },
+|       update: {$addToSet: {likedPosts: {$each: [
+|               {
+|                 postId: "P001",
+|                 caption: "Discover, Develop, Dominate!",
+|                 postedBy: "ppif.umn",
+|                 postedAt: new Date("2025-08-12")
+|               },
+|               {
+|                 postId: "P105",
+|                 caption: "Explore Tomorrow, Create Today!",
+|                 postedBy: "byte_umn",
+|                 postedAt: new Date("2025-11-05")
+|               }
+|             ]}}},
+| upsert: true
+|
+| }},
+|   {
+|     updateOne: {
+|       filter: { email: "sandy@student.umn.ac.id" },
+|       update: {
+|         $addToSet: {
+|           likedPosts: {
+|             postId: "P105",
+|             caption: "Explore Tomorrow, Create Today!",
+|             postedBy: "byte_umn",
+|             postedAt: new Date("2025-11-05")
+|           }
+| }
+| },
+| upsert: true
+| }}
+| ])
+|
+{
+  acknowledged: true,
+  insertedCount: 0,
+  insertedIds: {},
+  matchedCount: 0,
+  modifiedCount: 0,
+  deletedCount: 0,
+  upsertedCount: 2,
+  upsertedIds: {
+    '0': ObjectId('6b068b671889f8cffe5f2887'),
+    '1': ObjectId('6b068b671889f8cffe5f2888')
+  }
+}
+
+Lab_Week12_00000137145> db.users.updateMany({"likedPosts.postId": "P105"}, { $set: {"likedPosts.$[element].caption" : "Bringing Your Tech Experience 2025" } }, {
+| arrayFilters: [ { "element.postId" : "P105" } ]
+| }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+
+Lab_Week12_00000137145> db.users.bulkWrite([
+|   {
+|     updateOne: {
+|       filter: { email: "sandy.bonfilio@student.umn.ac.id" },
+|       update: { $set: { fullName: "Sandy Bonfilio", DisplayName: "Sandi" } }
+|     }
+|   },
+|   {
+|     updateOne: {
+|       filter: { email: "sandy@student.umn.ac.id" },
+|       update: { $set: { fullName: "Sandy Cikini", DisplayName: "Tukang Sapu" } }
+|     }
+|   }
+| ])
+{
+  acknowledged: true,
+  insertedCount: 0,
+  insertedIds: {},
+  matchedCount: 2,
+  modifiedCount: 1,
+  deletedCount: 0,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+
+Lab_Week12_00000137145> db.users.bulkWrite(
+| [
+| {
+|       updateOne: {
+|                       filter: { email: "sandy.bonfilio@student.umn.ac.id" },
+|               update: { $addToSet: { posts: {
+|                                               postId: 'P189',
+|                                               caption: 'admin admin admin',
+|                                               postedBy: 'Sandi',
+|                                               postedAt: new Date ()
+|                                             }
+|                                    }
+|                       }
+|       }
+|
+| }
+| ]
+| )
+{
+  acknowledged: true,
+  insertedCount: 0,
+  insertedIds: {},
+  matchedCount: 1,
+  modifiedCount: 1,
+  deletedCount: 0,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+
+Lab_Week12_00000137145> db.users.find( {email: "sandy.bonfilio@student.umn.ac.id"}, {_id : 1, email: 2, DisplayName: 3, fullName: 4, likedPosts: 5, posts:6})
+[
+  {
+    _id: ObjectId('6b068b671889f8cffe5f2887'),
+    email: 'sandy.bonfilio@student.umn.ac.id',
+    likedPosts: [
+      {
+        postId: 'P001',
+        caption: 'Discover, Develop, Dominate!',
+        postedBy: 'ppif.umn',
+        postedAt: ISODate('2025-08-12T00:00:00.000Z')
+      },
+      {
+        postId: 'P105',
+        caption: 'Bringing Your Tech Experience 2025',
+        postedBy: 'byte_umn',
+        postedAt: ISODate('2025-11-05T00:00:00.000Z')
+      }
+    ],
+    DisplayName: 'Sandi',
+    fullName: 'Sandy Bonfilio',
+    posts: [
+      {
+        postId: 'P189',
+        caption: 'admin admin admin',
+        postedBy: 'Sandi',
+        postedAt: ISODate('2026-11-25T08:21:57.167Z')
+      }
+    ]
+  }
+]
+
