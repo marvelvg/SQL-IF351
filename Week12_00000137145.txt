@@ -700,3 +700,231 @@ Lab_Week12_00000137145> db.users.find( {email: "sandy.bonfilio@student.umn.ac.id
   }
 ]
 
+LAB_WEEK12> db.users.aggregate([ { $unwind: "$posts" }, { $project: { _id: "$posts.postId", caption: "$posts.caption", postedBy: "$_id", postedAt: "$posts.postedAt" } }, { $merge: { into: "posts", whenMatched: "replace", whenNotMatched: "insert" } } ])
+
+LAB_WEEK12> db.posts.find()
+[
+  {
+    _id: 'P189',
+    caption: 'admin admin admin',
+    postedBy: ObjectId('6b068b671889f8cffe5f2887'),
+    postedAt: ISODate('2026-11-25T08:21:57.167Z')
+  },
+  {
+    _id: 'P101',
+    caption: '#TGIF',
+    postedBy: ObjectId('6b068b671889f8cffe5f2888'),
+    postedAt: ISODate('2026-11-27T05:10:04.016Z')
+  }
+]
+
+LAB_WEEK12> db.users.updateMany({ posts: { $exists: true } }, { $unset: { posts: "" } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+LAB_WEEK12> db.users.find()
+[
+  {
+    _id: ObjectId('6b068b671889f8cffe5f2887'),
+    email: 'sandy.bonfilio@student.umn.ac.id',
+    fullName: 'Sandy Bonfilio',
+    DisplayName: 'Sandi',
+    likedPosts: [
+      {
+        postId: 'P001',
+        caption: 'Discover, Develop, Dominate!',
+        postedBy: 'ppif.umn',
+        postedAt: ISODate('2025-08-12T00:00:00.000Z')
+      },
+      {
+        postId: 'P105',
+        caption: 'Bringing Your Tech Experience 2025',
+        postedBy: 'byte_umn',
+        postedAt: ISODate('2025-11-05T00:00:00.000Z')
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b068b671889f8cffe5f2888'),
+    email: 'sandy@student.umn.ac.id',
+    fullName: 'Sandy Cikini',
+    DisplayName: 'Tukang Sapu',
+    likedPosts: [
+      {
+        postId: 'P105',
+        caption: 'Bringing Your Tech Experience 2025',
+        postedBy: 'byte_umn',
+        postedAt: ISODate('2025-11-05T00:00:00.000Z')
+      }
+    ]
+  }
+]
+
+LAB_WEEK12> db.posts.aggregate([ { $lookup: { from: "users", localField: "postedBy", foreignField: "_id", as: "author" } } ])
+|
+[
+  {
+    _id: 'P189',
+    caption: 'admin admin admin',
+    postedBy: ObjectId('6b068b671889f8cffe5f2887'),
+    postedAt: ISODate('2026-11-25T08:21:57.167Z'),
+    author: [
+      {
+        _id: ObjectId('6b068b671889f8cffe5f2887'),
+        email: 'sandy.bonfilio@student.umn.ac.id',
+        fullName: 'Sandy Bonfilio',
+        DisplayName: 'Sandi',
+        likedPosts: [
+          {
+            postId: 'P001',
+            caption: 'Discover, Develop, Dominate!',
+            postedBy: 'ppif.umn',
+            postedAt: ISODate('2025-08-12T00:00:00.000Z')
+          },
+          {
+            postId: 'P105',
+            caption: 'Bringing Your Tech Experience 2025',
+            postedBy: 'byte_umn',
+            postedAt: ISODate('2025-11-05T00:00:00.000Z')
+          }
+        ]
+      }
+    ]
+  },
+  {
+    _id: 'P101',
+    caption: '#TGIF',
+    postedBy: ObjectId('6b068b671889f8cffe5f2888'),
+    postedAt: ISODate('2026-11-27T05:10:04.016Z'),
+    author: [
+      {
+        _id: ObjectId('6b068b671889f8cffe5f2888'),
+        email: 'sandy@student.umn.ac.id',
+        fullName: 'Sandy Cikini',
+        DisplayName: 'Tukang Sapu',
+        likedPosts: [
+          {
+            postId: 'P105',
+            caption: 'Bringing Your Tech Experience 2025',
+            postedBy: 'byte_umn',
+            postedAt: ISODate('2025-11-05T00:00:00.000Z')
+          }
+        ]
+      }
+    ]
+  }
+]
+
+db.posts.aggregate([ { $lookup: { from: "users", localField: "postedBy", foreignField: "_id", as: "author" } }, { $unwind: "$author" } ])
+
+LAB_WEEK12> db.posts.aggregate([ { $lookup: { from: "users", localField: "postedBy", foreignField: "_id", as: "author" } }, { $unwind: "$author" } ])
+|
+[
+  {
+    _id: 'P189',
+    caption: 'admin admin admin',
+    postedBy: ObjectId('6b068b671889f8cffe5f2887'),
+    postedAt: ISODate('2026-11-25T08:21:57.167Z'),
+    author: {
+      _id: ObjectId('6b068b671889f8cffe5f2887'),
+      email: 'sandy.bonfilio@student.umn.ac.id',
+      fullName: 'Sandy Bonfilio',
+      DisplayName: 'Sandi',
+      likedPosts: [
+        {
+          postId: 'P001',
+          caption: 'Discover, Develop, Dominate!',
+          postedBy: 'ppif.umn',
+          postedAt: ISODate('2025-08-12T00:00:00.000Z')
+        },
+        {
+          postId: 'P105',
+          caption: 'Bringing Your Tech Experience 2025',
+          postedBy: 'byte_umn',
+          postedAt: ISODate('2025-11-05T00:00:00.000Z')
+        }
+      ]
+    }
+  },
+  {
+    _id: 'P101',
+    caption: '#TGIF',
+    postedBy: ObjectId('6b068b671889f8cffe5f2888'),
+    postedAt: ISODate('2026-11-27T05:10:04.016Z'),
+    author: {
+      _id: ObjectId('6b068b671889f8cffe5f2888'),
+      email: 'sandy@student.umn.ac.id',
+      fullName: 'Sandy Cikini',
+      DisplayName: 'Tukang Sapu',
+      likedPosts: [
+        {
+          postId: 'P105',
+          caption: 'Bringing Your Tech Experience 2025',
+          postedBy: 'byte_umn',
+          postedAt: ISODate('2025-11-05T00:00:00.000Z')
+        }
+      ]
+    }
+  }
+]
+
+LAB_WEEK12> db.posts.aggregate([ { $lookup: { from: "users", localField: "postedBy", foreignField: "_id", as: "author" } }, { $unwind: "$author" }, { $project: { _id: 0, caption: 1, authorDisplayName: "$author.DisplayName" } } ])
+[
+  { caption: 'admin admin admin', authorDisplayName: 'Sandi' },
+  { caption: '#TGIF', authorDisplayName: 'Tukang Sapu' }
+]
+
+LAB_WEEK12> var sandi = db.users.findOne({ email: "sandy.bonfilio@student.umn.ac.id" })._id
+
+LAB_WEEK12> var sapu = db.users.findOne({ email: "sandy@student.umn.ac.id" })._id
+
+LAB_WEEK12> db.comments.insertMany([
+|   { postId: "P189", userId: sapu, comment: "Mantap admin!", commentedAt: new Date() },
+|   { postId: "P189", userId: sandi, comment: "Makasih!", commentedAt: new Date() },
+|   { postId: "P101", userId: sandi, comment: "Akhirnya Jumat!", commentedAt: new Date() },
+|   { postId: "P101", userId: sapu, comment: "Gas libur", commentedAt: new Date() }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b091175ac73cad1085b62c8'),
+    '1': ObjectId('6b091175ac73cad1085b62c9'),
+    '2': ObjectId('6b091175ac73cad1085b62ca'),
+    '3': ObjectId('6b091175ac73cad1085b62cb')
+  }
+}
+LAB_WEEK12> db.comments.find()
+[
+  {
+    _id: ObjectId('6b091175ac73cad1085b62c8'),
+    postId: 'P189',
+    userId: ObjectId('6b068b671889f8cffe5f2888'),
+    comment: 'Mantap admin!',
+    commentedAt: ISODate('2026-11-27T05:13:25.756Z')
+  },
+  {
+    _id: ObjectId('6b091175ac73cad1085b62c9'),
+    postId: 'P189',
+    userId: ObjectId('6b068b671889f8cffe5f2887'),
+    comment: 'Makasih!',
+    commentedAt: ISODate('2026-11-27T05:13:25.756Z')
+  },
+  {
+    _id: ObjectId('6b091175ac73cad1085b62ca'),
+    postId: 'P101',
+    userId: ObjectId('6b068b671889f8cffe5f2887'),
+    comment: 'Akhirnya Jumat!',
+    commentedAt: ISODate('2026-11-27T05:13:25.756Z')
+  },
+  {
+    _id: ObjectId('6b091175ac73cad1085b62cb'),
+    postId: 'P101',
+    userId: ObjectId('6b068b671889f8cffe5f2888'),
+    comment: 'Gas libur',
+    commentedAt: ISODate('2026-11-27T05:13:25.756Z')
+  }
+]

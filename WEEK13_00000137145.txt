@@ -1,0 +1,137 @@
+WEEK13_00000137145
+
+test> use WEEK13_00000137145
+switched to db WEEK13_00000137145
+WEEK13_00000137145> db.createCollection("student")
+{ ok: 1 }
+WEEK13_00000137145> show collections;
+student
+
+WEEK13_00000137145> db.student.insertMany([
+| {name: "Annisa", age: 21, major: "Informatics",  gpa: 3.8},
+| {name: "Rafi", age: 23, major: "Informatics",  gpa: 3.2},
+| {name: "Dewi", age: 22, major: "Information System",  gpa: 3.6},
+| {name: "Bima", age: 20, major: "Design",  gpa: 2.9},
+| {name: "Siti", age: 21, major: "Informatics",  gpa: 3.9},
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b0fcb4165036aabd3129732'),
+    '1': ObjectId('6b0fcb4165036aabd3129733'),
+    '2': ObjectId('6b0fcb4165036aabd3129734'),
+    '3': ObjectId('6b0fcb4165036aabd3129735'),
+    '4': ObjectId('6b0fcb4165036aabd3129736')
+  }
+}
+
+WEEK13_00000137145> db.student.find({})
+[
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129732'),
+    name: 'Annisa',
+    age: 21,
+    major: 'Informatics',
+    gpa: 3.8
+  },
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129733'),
+    name: 'Rafi',
+    age: 23,
+    major: 'Informatics',
+    gpa: 3.2
+  },
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129734'),
+    name: 'Dewi',
+    age: 22,
+    major: 'Information System',
+    gpa: 3.6
+  },
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129735'),
+    name: 'Bima',
+    age: 20,
+    major: 'Design',
+    gpa: 2.9
+  },
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129736'),
+    name: 'Siti',
+    age: 21,
+    major: 'Informatics',
+    gpa: 3.9
+  }
+]
+
+WEEK13_00000137145> db.student.find({major: "Informatics"})
+[
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129732'),
+    name: 'Annisa',
+    age: 21,
+    major: 'Informatics',
+    gpa: 3.8
+  },
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129733'),
+    name: 'Rafi',
+    age: 23,
+    major: 'Informatics',
+    gpa: 3.2
+  },
+  {
+    _id: ObjectId('6b0fcb4165036aabd3129736'),
+    name: 'Siti',
+    age: 21,
+    major: 'Informatics',
+    gpa: 3.9
+  }
+]
+
+WEEK13_00000137145> db.student.find(
+| { major: "Informatics", gpa: {$gte: 3.5}}, {name : 1, gpa: 1, _id: 0}
+| )
+[ { name: 'Annisa', gpa: 3.8 }, { name: 'Siti', gpa: 3.9 } ]
+
+db.student.insertMany([
+{_id: 1, name: "Annisa", student_id: 1001, age: 21, major: "Informatics", gpa: 3.8, semester: "Ganjil 2024", city: "Tangerang"},
+{_id: 2, name: "Rafi", student_id: 1002, age: 23, major: "Information System", gpa: 3.4, semester: "Ganjil 2024", city: "Jakarta"},
+{_id: 3, name: "Dewi", student_id: 1003, age: 20, major: "Design", gpa: 3.1, semester: "Ganjil 2024", city: "Bandung"},
+{_id: 4, name: "Siti", student_id: 1004, age: 22, major: "Informatics", gpa: 3.9, semester: "Ganjil 2024", city: "Tangerang"},
+{_id: 5, name: "Bima", student_id: 1005, age: 24, major: "Informatics", gpa: 2.8, semester: "Ganjil 2024", city: "Jakarta"}
+])
+
+WEEK13_00000137145>
+| db.student.insertMany([
+| {_id: 1, name: "Annisa", student_id: 1001, age: 21, major: "Informatics", gpa: 3.8, semester: "Ganjil 2024", city: "Tangerang"},
+| {_id: 2, name: "Rafi", student_id: 1002, age: 23, major: "Information System", gpa: 3.4, semester: "Ganjil 2024", city: "Jakarta"},
+| {_id: 3, name: "Dewi", student_id: 1003, age: 20, major: "Design", gpa: 3.1, semester: "Ganjil 2024", city: "Bandung"},
+| {_id: 4, name: "Siti", student_id: 1004, age: 22, major: "Informatics", gpa: 3.9, semester: "Ganjil 2024", city: "Tangerang"},
+| {_id: 5, name: "Bima", student_id: 1005, age: 24, major: "Informatics", gpa: 2.8, semester: "Ganjil 2024", city: "Jakarta"}
+| ])
+{
+  acknowledged: true,
+  insertedIds: { '0': 1, '1': 2, '2': 3, '3': 4, '4': 5 }
+}
+
+WEEK13_00000137145>
+| db.student.find(
+| {
+| major: "Informatics",
+| semester: "Ganjil 2024",
+| gpa: { $gte: 3.5 },
+| city: { $ne : "Bandung"}
+| },
+| {
+|  name: 1,
+|  major: 1,
+|  gpa: 1,
+|  city: 1,
+|  _id: 0
+| }
+| )
+[
+  { name: 'Annisa', major: 'Informatics', gpa: 3.8, city: 'Tangerang' },
+  { name: 'Siti', major: 'Informatics', gpa: 3.9, city: 'Tangerang' }
+]
